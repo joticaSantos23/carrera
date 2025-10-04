@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selección de Circuito</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at center, #0a0a0a 0%, #000 100%);
+      color: #fff;
+      font-family: "Orbitron", sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 2.5rem;
+      text-shadow: 0 0 12px #00faff, 0 0 20px #ff0044;
+      animation: parpadeoTitulo 2s infinite alternate;
+    }
+
+    @keyframes parpadeoTitulo {
+      0% { opacity: 1; text-shadow: 0 0 15px #00faff; }
+      100% { opacity: 0.8; text-shadow: 0 0 25px #ff0044; }
+    }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .track {
+      background: rgba(0, 0, 0, 0.75);
+      border: 2px solid #00faff;
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fondoAnimado 6s linear infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 300px;
+    }
+
+    .track:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #ff0044;
+    }
+
+    .track img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .track h3 {
+      margin: 10px 0 5px;
+      font-size: 1.3rem;
+      color: #00faff;
+    }
+
+    .track p {
+      font-size: 0.95rem;
+      color: #ddd;
+    }
+
+    /* Fondo animado */
+    @keyframes fondoAnimado {
+      0% { background: rgba(0, 0, 0, 0.7); }
+      50% { background: rgba(20, 0, 40, 0.8); }
+      100% { background: rgba(0, 0, 0, 0.7); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🏁 Selección de Circuito 🏁</h1>
+
+  <div class="tracks">
+    <div class="track" onclick="startRace('NeoCity')">
+      <img src="pista1.png" alt="Mapa NeoCity">
+      <h3>🌆 NeoCity</h3>
+      <p>Circuito urbano iluminado con luces de neón. Dificultad: ⭐⭐</p>
+    </div>
+    <div class="track" onclick="startRace('DesiertoPlasma')">
+      <img src="pista2.png" alt="Mapa Desierto de Plasma">
+      <h3>⚡ Desierto de Plasma</h3>
+      <p>Pistas arenosas con tormentas eléctricas. Dificultad: ⭐⭐⭐</p>
+    </div>
+    <div class="track" onclick="startRace('EspacioExterior')">
+      <img src="pista3.png" alt="Mapa Espacio Exterior">
+      <h3>🌌 Espacio Exterior</h3>
+      <p>Carreteras flotantes en gravedad cero. Dificultad: ⭐⭐⭐⭐</p>
+    </div>
+    <div class="track" onclick="startRace('Volcanica')">
+      <img src="pista4.png" alt="Mapa Volcánica">
+      <h3>🔥 Volcánica</h3>
+      <p>Pistas entre lava y erupciones constantes. Dificultad: ⭐⭐⭐⭐⭐</p>
+    </div>
+    <div class="track" onclick="startRace('CiudadCibernetica')">
+      <img src="pista5.png" alt="Mapa Ciudad Cibernética">
+      <h3>🏙️ Ciudad Cibernética</h3>
+      <p>Un laberinto futurista con giros cerrados. Dificultad: ⭐⭐⭐</p>
+    </div>
+    <div class="track" onclick="startRace('TemploAntiguo')">
+      <img src="pista6.png" alt="Mapa Templo Antiguo">
+      <h3>🏯 Templo Antiguo</h3>
+      <p>Ruinas místicas con trampas ocultas. Dificultad: ⭐⭐⭐⭐</p>
+    </div>
+  </div>
+
+  <script>
+    function startRace(trackName) {
+      localStorage.setItem("pistaSeleccionada", trackName);
+      localStorage.setItem("carreraCompletada", "false");
+      window.location.href = "page4.html";
+    }
+  </script>
+</body>
+</html>

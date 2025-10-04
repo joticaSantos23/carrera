@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Resultados - Carrera 3D</title>
+<style>
+  body { 
+    background: radial-gradient(circle at center, #050505, #000); 
+    color:#0ff; 
+    font-family: "Orbitron", Arial, sans-serif; 
+    margin:0; 
+    padding:30px; 
+    text-align:center;
+    overflow-x:hidden;
+  }
+
+  h1 { 
+    font-size:2.5rem; 
+    margin-bottom:20px;
+    text-shadow:0 0 15px #0ff, 0 0 30px #ff0066;
+    animation: glowTitle 2s infinite alternate;
+  }
+
+  @keyframes glowTitle {
+    0% { text-shadow:0 0 15px #0ff, 0 0 30px #ff0066; opacity:1; }
+    100% { text-shadow:0 0 30px #ff0066, 0 0 50px #0ff; opacity:0.85; }
+  }
+
+  .box { 
+    background: rgba(0,0,0,0.6); 
+    border:1px solid rgba(0,255,255,0.15); 
+    width:90%; 
+    max-width:800px; 
+    margin:20px auto; 
+    padding:16px; 
+    border-radius:8px;
+    animation: pulseBox 6s infinite alternate;
+  }
+
+  @keyframes pulseBox {
+    0% { box-shadow:0 0 10px rgba(0,255,255,0.2); }
+    100% { box-shadow:0 0 30px rgba(255,0,100,0.4); }
+  }
+
+  table { 
+    width:100%; 
+    border-collapse: collapse; 
+  }
+
+  th { 
+    text-align:left; 
+    color:#ff6699; 
+    padding-bottom:8px; 
+    font-size:1.1rem;
+  }
+
+  td { 
+    padding:8px 0; 
+    border-bottom:1px dashed rgba(0,255,255,0.06); 
+  }
+
+  .you { 
+    color:#7fff7f; 
+    font-weight:bold; 
+    text-shadow:0 0 10px #00ffcc;
+  }
+
+  .btn { 
+    display:inline-block; 
+    margin-top:20px; 
+    background:#0ff; 
+    color:#000; 
+    padding:12px 18px; 
+    border-radius:6px; 
+    text-decoration:none; 
+    font-weight:bold;
+    transition:0.3s;
+  }
+
+  .btn:hover { 
+    background:#ff0066; 
+    color:#fff; 
+    box-shadow:0 0 20px #ff0066; 
+  }
+</style>
+</head>
+<body>
+  <h1>🏁 Resultados de la Carrera 🏁</h1>
+
+  <div class="box">
+    <p><strong>Tu posición:</strong> <span id="pos">-</span></p>
+    <p><strong>Tu tiempo:</strong> <span id="time">-</span> s</p>
+    <p><strong>Pista:</strong> <span id="pista">-</span></p>
+    <p><strong>Nave:</strong> <span id="nave">-</span></p>
+  </div>
+
+  <div class="box">
+    <h3>Ranking final</h3>
+    <table id="rankTable">
+      <thead>
+        <tr><th>Pos</th><th>Competidor</th><th>Tiempo (s)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div>
+    <a href="info.html" class="btn">¿Quieres saber más?</a>
+  </div>
+
+<script>
+  const ranking = JSON.parse(localStorage.getItem('ranking') || '[]');
+  const tiempo = localStorage.getItem('tiempoJugador') || '-';
+  const pos = localStorage.getItem('posicionFinal') || '-';
+  const pista = localStorage.getItem('ultimaPista') || 'Desconocida';
+  const nave = localStorage.getItem('naveElegida') || 'Nave';
+
+  document.getElementById('pos').textContent = pos;
+  document.getElementById('time').textContent = tiempo !== '-' ? parseFloat(tiempo).toFixed(2) : '-';
+  document.getElementById('pista').textContent = pista;
+  document.getElementById('nave').textContent = nave;
+
+  const tbody = document.querySelector('#rankTable tbody');
+  ranking.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i+1}</td><td class="${r.name==='Jugador'?'you':''}">${r.name}</td><td>${parseFloat(r.time).toFixed(2)}</td>`;
+    tbody.appendChild(tr);
+  });
+</script>
+</body>
+</html>

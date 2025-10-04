@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carreras Futuristas - Selección</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at center, #0a0a0a 0%, #000 100%);
+      color: #00faff;
+      font-family: "Orbitron", sans-serif;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      color: #00faff;
+      text-shadow: 0 0 10px #00faff, 0 0 25px #9d00ff, 0 0 40px #ff004c;
+    }
+
+    .contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #9d00ff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 10px #ff004c;
+    }
+
+    .card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 25px #00faff, 0 0 40px #9d00ff;
+    }
+
+    .card img {
+      width: 180px;
+      height: 120px;
+      object-fit: contain;
+      margin: auto;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+      color: #ff004c;
+      text-shadow: 0 0 10px #9d00ff;
+    }
+
+    .stats {
+      font-size: 0.9rem;
+      text-align: left;
+      margin: 10px 0;
+      color: #ccc;
+    }
+
+    .stats span {
+      display: block;
+      margin: 4px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00faff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #ff004c;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Estilo para la nave bloqueada */
+    .locked {
+      opacity: 0.4;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+    }
+
+    .locked-text {
+      color: #ff4444;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>⚡ Selección de Nave ⚡</header>
+
+  <div class="contenedor">
+    <div class="card">
+      <img src="nave_roja.png" alt="Nave Roja">
+      <h3>Nave Roja</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 9/10</span>
+        <span>⚡ Aceleración: 7/10</span>
+        <span>🎮 Manejo: 5/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_amarilla.png" alt="Nave Amarilla">
+      <h3>Nave Amarilla</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 7/10</span>
+        <span>⚡ Aceleración: 7/10</span>
+        <span>🎮 Manejo: 7/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_azul.png" alt="Nave Azul">
+      <h3>Nave Azul</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 6/10</span>
+        <span>⚡ Aceleración: 9/10</span>
+        <span>🎮 Manejo: 6/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_verde.png" alt="Nave Verde">
+      <h3>Nave Verde</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 5/10</span>
+        <span>⚡ Aceleración: 6/10</span>
+        <span>🎮 Manejo: 9/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_negra.png" alt="Nave Negra">
+      <h3>Nave Negra</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 8/10</span>
+        <span>⚡ Aceleración: 6/10</span>
+        <span>🎮 Manejo: 8/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_blanca.png" alt="Nave Blanca">
+      <h3>Nave Blanca</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 7/10</span>
+        <span>⚡ Aceleración: 6/10</span>
+        <span>🎮 Manejo: 8/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <div class="card">
+      <img src="nave_dorada.png" alt="Nave Dorada">
+      <h3>Nave Dorada</h3>
+      <div class="stats">
+        <span>🚀 Velocidad: 10/10</span>
+        <span>⚡ Aceleración: 8/10</span>
+        <span>🎮 Manejo: 4/10</span>
+      </div>
+      <a href="page3.html" class="btn">Elegir</a>
+    </div>
+
+    <!-- Bloqueada -->
+    <div class="card" id="legendaria-card">
+      <img src="nave_legendaria.png" alt="Nave Legendaria" id="legendaria-img" class="locked">
+      <h3 id="legendaria-title">???</h3>
+      <div class="stats" id="legendaria-desc">
+        Debes completar una carrera para desbloquear.
+      </div>
+      <a href="#" class="btn locked-text" id="legendaria-btn">Bloqueada</a>
+    </div>
+  </div>
+
+  <script>
+    const desbloqueada = localStorage.getItem("carreraCompletada") === "true";
+    const card = document.getElementById("legendaria-card");
+    const title = document.getElementById("legendaria-title");
+    const desc = document.getElementById("legendaria-desc");
+    const btn = document.getElementById("legendaria-btn");
+    const img = document.getElementById("legendaria-img");
+
+    if (desbloqueada) {
+      title.textContent = "Nave Legendaria";
+      desc.innerHTML = `
+        <span>🚀 Velocidad: 10/10</span>
+        <span>⚡ Aceleración: 10/10</span>
+        <span>🎮 Manejo: 10/10</span>
+      `;
+      btn.textContent = "Elegir";
+      btn.href = "page3.html";
+      img.classList.remove("locked");
+      card.style.pointerEvents = "auto";
+    } else {
+      img.classList.add("locked");
+      card.style.pointerEvents = "none";
+    }
+  </script>
+</body>
+</html>
